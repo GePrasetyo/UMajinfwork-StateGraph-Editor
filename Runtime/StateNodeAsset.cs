@@ -1,10 +1,15 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 namespace Majinfwork.StateGraph {
     public abstract class StateNodeAsset : ScriptableObject {
         [HideInInspector] public string guid;
         [HideInInspector] public Vector2 position;
+
+        // Written by the framework's [CrossSceneReference] drawer: kept on the state so node values, bakes and clones carry it.
+        [SerializeField, HideInInspector] private List<CrossSceneLink> crossSceneLinks = new List<CrossSceneLink>();
+        public IReadOnlyList<CrossSceneLink> CrossSceneLinks => crossSceneLinks;
 
         /// <summary>Index into a StateContext's data slots. Assigned by the graph.</summary>
         public int RuntimeIndex { get; internal set; } = -1;

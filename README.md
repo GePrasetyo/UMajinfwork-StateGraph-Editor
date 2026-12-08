@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Unity-6.6%2B-black?style=flat-square&logo=unity" alt="Unity 6.6+"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
-  <img src="https://img.shields.io/badge/Version-0.1.0-blue?style=flat-square" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-0.3.0-blue?style=flat-square" alt="Version"/>
 </p>
 
 **Majinfwork State Graph** is a **barebone** state machine tool for Unity designed for developers who prefer a minimalist starting point. States are plain ScriptableObjects executed by a direct virtual call — no graph interpretation at runtime — and graphs are authored in Unity's Graph Toolkit.
@@ -165,10 +165,10 @@ private async void LoadAsync(StateContext ctx) {
 
 ## 🔗 Framework Integration
 
-With the core **Majingari Framework**, a state can point at objects in scenes through a `CrossSceneRef<T>` field. Pick the object on the node; the field keeps the id of the object's `CrossSceneAnchor` and resolves it at runtime while its scene is loaded.
+With **Majinfwork Extension** (`com.majingari.extension`), a state can point at objects in scenes through a `[CrossSceneReference]` field. Pick the object on the node; the state keeps the link, so the node, the baked graph and its runtime clones carry it, and the field is filled when the target's scene loads.
 
 ---
 
 ## ⚙️ Requirements
 *   **Unity:** 6000.6 or newer (Graph Toolkit).
-*   **Dependencies:** Core Majingari Framework (optional, for cross-scene references).
+*   **Dependencies:** Majinfwork Extension (optional, for cross-scene references).
